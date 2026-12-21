@@ -1,0 +1,96 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bar:clamp(64px,9svh,92px)}
+body{margin:0;background:#0a0a0a;color:#fafafa;font:500 16px Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header,nav,footer,.actions,.button,.wish,.label{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:var(--bar);padding:0 2.6vw;background:#0a0a0a}
+.brand{font:1000 clamp(22px,2.22vw,44px) 'Arial Black',Arial,sans-serif;letter-spacing:-.055em}
+nav{gap:3.6vw;font-size:clamp(16px,1.5vw,28px)}
+nav a{padding:6px 0;border-bottom:2px solid transparent}
+nav a:is(:hover,[aria-current]){border-color:currentColor}
+.split{display:grid;grid-template-columns:63% 37%;height:calc(100svh - var(--bar));min-height:480px;transition:grid-template-columns .7s cubic-bezier(.25,.75,.3,1)}
+.panel{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:end;padding:0 3vw 7svh}
+.odd{--accent:#fff4d6;--pin:#ffb600}
+.maze{--accent:#fff;--pin:#68ebdc}
+.panel.odd{padding-left:5vw}
+.scene,video,.panel:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.odd .scene{object-position:86% 80%}
+.maze .scene{object-position:56% 92%}
+video{opacity:0;transition:opacity .55s;z-index:-2}
+.panel:after{content:'';background:linear-gradient(0deg,#000b,transparent 32%);z-index:-1}
+.panel.playing video{opacity:1}
+.panel.playing:after{background:linear-gradient(0deg,#000c,transparent 80%),linear-gradient(90deg,#0007,transparent 60%)}
+.front{width:100%}
+.label{font:700 clamp(10px,1.05vw,17px) Arial;gap:.9em;text-transform:uppercase;letter-spacing:.33em;margin:0 0 1.5em;white-space:nowrap}
+.label:before{content:'';width:.8em;height:.8em;background:var(--pin)}
+.badge{display:block;width:min(13.6vw,25svh);aspect-ratio:106/182;background:url(assets/odd-header.jpg) 7.1% 51%/434% auto no-repeat;border-radius:11% / 7%;mix-blend-mode:screen;filter:contrast(1.18)}
+.maze-logo{display:block;width:min(100%,30vw);height:auto}
+.actions{gap:2.45vw;margin-top:3.1svh;white-space:nowrap}
+.button,.wish{display:inline-flex;justify-content:center;gap:.7em;font-weight:bold;font-size:clamp(14px,1.45vw,26px);height:clamp(46px,6.45svh,70px)}
+.button{border:2px solid var(--accent);padding:0 1.2em;color:var(--accent);transition:.22s}
+.button span{font-size:1.28em;transition:transform .25s}
+.button:hover span{transform:translateX(.18em)}
+.odd .button,.button:hover{color:#101010;background:var(--accent)}
+.odd .button:hover{background:#ffca45;border-color:#ffca45}
+.button svg{color:white;background:black;border-radius:50%}
+.wish{font-weight:500}
+.wish svg{width:1.6em;height:1.6em}
+.wish:hover,footer a:hover{color:#ffcf5f}
+.panel .button:after{content:'';position:absolute;inset:0}
+.wish{position:relative}
+.story{margin:auto;max-width:1550px;padding:4vw 5vw}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.cover{width:100%;height:68svh;min-height:480px;object-fit:cover;object-position:80% 60%}
+.story .badge{width:clamp(90px,8vw,125px)}
+.story h1,.story h2{font-size:clamp(32px,3.2vw,66px);letter-spacing:-.05em;line-height:1.03;margin:0 0 25px}
+.story p{font-size:clamp(17px,1.25vw,22px);line-height:1.55;max-width:50ch;color:#ccc}
+.story .button{margin-top:1rem;font-size:17px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:5vw auto}
+button{cursor:pointer;border:0;background:none;padding:0;color:white}
+.still img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.still:hover{outline:2px solid var(--pin)}
+dialog{background:transparent;border:none;padding:0;overflow:visible}
+dialog::backdrop{background:#000e}
+dialog img{display:block;max-width:90vw;max-height:80svh}
+.close{position:absolute;right:0;bottom:100%;font-size:40px}
+footer{padding:2rem 0;border-top:1px solid #444;margin-top:3rem}
+@media(hover:hover) and (min-width:901px) and (prefers-reduced-motion:no-preference){
+.split:has(.odd:hover){grid-template-columns:69% 31%}
+.split:has(.maze:hover){grid-template-columns:49% 51%}
+}
+@media(max-width:900px) and (orientation:portrait),(max-width:690px){
+header{padding:0 5vw}
+nav{gap:4vw;font-size:14px}
+.brand{font-size:clamp(16px,4.25vw,23px)}
+.split{height:auto;grid-template-columns:100%;grid-template-rows:minmax(330px,calc(56svh - var(--bar)*.56)) minmax(265px,calc(44svh - var(--bar)*.44))}
+.panel{padding:0 5vw 3.5svh}
+.odd .scene{object-position:75% 60%}
+.maze .scene{object-position:50% 79%}
+.badge{width:min(21vw,14svh)}
+.maze-logo,.story .maze-logo{width:54vw}
+.label{font-size:9px;letter-spacing:.19em;margin-bottom:14px}
+.actions{gap:5vw;margin-top:16px}
+.button,.wish{font-size:clamp(12px,3.2vw,16px);height:41px}
+.button{padding:0 .9em}
+.panel:after{background:linear-gradient(0deg,#000d,transparent 60%)}
+.intro{display:flex;flex-direction:column}
+.cover{height:45svh;min-height:0}
+.gallery{grid-template-columns:1fr 1fr}
+.story{padding-top:35px}
+}
+@media(max-width:430px){nav{gap:3vw;font-size:12px}nav a[aria-current]{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(max-width:900px) and (orientation:portrait),(max-width:690px){
+.maze .scene{object-position:50% 72%}
+.maze-logo{width:48vw}
+.odd .scene{object-position:79% 72%}
+}
+@media(min-width:590px) and (max-width:900px) and (orientation:portrait){
+.maze .scene{object-position:50% 56%}
+}
+@media(min-width:901px) and (max-aspect-ratio:7/5){
+.maze .front{padding-bottom:0}
+.maze-logo{width:100%}
+}
